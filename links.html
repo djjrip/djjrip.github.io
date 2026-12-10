@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jayson Quindao — Links, Streams &amp; GG Loop</title>
+  <title>Jayson Quindao — GG Loop LLC, DJ JRIP &amp; Systems Engineering</title>
+  <meta name="description" content="Official business, creator, and engineering hub for Jayson Quindao — GG Loop LLC (Gaming for Groceries), DJ JRIP, and Payment/Systems Engineering." />
   <style>
     :root {
       --bg: #0b0e14;
@@ -21,17 +22,11 @@
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 2rem 1rem 3rem;
+      padding: 1.75rem 1rem 3rem;
       line-height: 1.5;
     }
-    .wrap {
-      max-width: 520px;
-      margin: 0 auto;
-    }
-    .header {
-      text-align: center;
-      margin-bottom: 1.75rem;
-    }
+    .wrap { max-width: 580px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 1.5rem; }
     .avatar {
       width: 88px;
       height: 88px;
@@ -40,15 +35,17 @@
       border: 2px solid var(--border);
       margin-bottom: 0.75rem;
     }
-    h1 {
-      font-size: 1.45rem;
-      margin: 0 0 0.25rem;
-      color: #fff;
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin: 0;
+    h1 { font-size: 1.45rem; margin: 0 0 0.25rem; color: #fff; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.75rem; }
+    .pill {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(63, 185, 80, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(63, 185, 80, 0.35);
     }
     .section-label {
       font-size: 0.75rem;
@@ -56,7 +53,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 1.4rem 0 0.6rem 0.2rem;
+      margin: 1.5rem 0 0.6rem 0.2rem;
     }
     .link-btn {
       display: flex;
@@ -66,112 +63,169 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.95rem 1.1rem;
-      margin-bottom: 0.65rem;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 0.6rem;
       color: var(--text);
       text-decoration: none;
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
-    .link-btn:hover {
+    .link-btn:hover, .link-btn:focus-visible {
       background: var(--card-hover);
       border-color: var(--accent);
       transform: translateY(-1px);
+      outline: none;
     }
-    .link-title {
-      font-weight: 600;
-      font-size: 0.98rem;
-      display: block;
-    }
-    .link-desc {
-      font-size: 0.82rem;
+    .link-btn.primary { border-color: rgba(88, 166, 255, 0.45); }
+    .link-title { font-weight: 600; font-size: 0.97rem; display: block; color: #fff; }
+    .link-desc { font-size: 0.82rem; color: var(--muted); display: block; margin-top: 0.12rem; }
+    .arrow { color: var(--accent); font-weight: 700; margin-left: 0.75rem; flex-shrink: 0; }
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      display: block;
-      margin-top: 0.1rem;
     }
-    .arrow {
+    .info-box strong { color: var(--text); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(88, 166, 255, 0.1);
+      border: 1px solid rgba(88, 166, 255, 0.25);
       color: var(--accent);
-      font-weight: 700;
-      margin-left: 0.75rem;
+      text-decoration: none;
     }
-    .footer {
-      text-align: center;
-      margin-top: 2rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .tag:hover { background: rgba(88, 166, 255, 0.2); }
+    .footer { text-align: center; margin-top: 2rem; font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="header">
-      <img class="avatar" src="assets/dj-jrip-profile.jpg" alt="Jayson Quindao" />
+  <main class="wrap">
+    <header class="header">
+      <img class="avatar" src="assets/dj-jrip-profile.jpg" alt="Jayson Quindao portrait" />
       <h1>Jayson Quindao</h1>
-      <p class="subtitle">Systems Engineer &bull; Founder, GG Loop LLC &bull; DJ JRIP</p>
-    </div>
+      <p class="subtitle">Founder, GG Loop LLC &bull; Systems &amp; Payments Engineer &bull; DJ JRIP</p>
+      <span class="pill">Grand Prairie / DFW, TX &bull; Remote &amp; International</span>
+    </header>
 
-    <div class="section-label">Business &amp; Engineering</div>
-    <a class="link-btn" href="https://djjrip.github.io/gaming-for-groceries/">
+    <div class="section-label">A. Work With Jayson</div>
+    <a class="link-btn primary" href="mailto:jaysonquindao1@gmail.com?subject=Commercial%20Inquiry%20%E2%80%94%20Jayson%20Quindao%20%2F%20GG%20Loop%20LLC">
       <div>
-        <span class="link-title">GG Loop (Gaming for Groceries)</span>
-        <span class="link-desc">Sponsor-funded gaming &amp; esports participation platform</span>
+        <span class="link-title">Direct Commercial &amp; Consulting Inquiries</span>
+        <span class="link-desc">Payment ops &amp; reconciliation, Stripe webhook reliability, Python automation, API integrations &amp; advisory</span>
       </div>
       <span class="arrow">&rarr;</span>
     </a>
     <a class="link-btn" href="https://djjrip.github.io/dossier.html">
       <div>
-        <span class="link-title">Verified Build Dossier</span>
-        <span class="link-desc">Payments reliability, Rust/Python tooling &amp; merged OSS PRs</span>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="link-btn" href="https://djjrip.github.io/">
-      <div>
-        <span class="link-title">DJ JRIP — Live Audio &amp; Bookings</span>
-        <span class="link-desc">Event bookings, mixes &amp; live performance inquiries</span>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="link-btn" href="https://github.com/djjrip">
-      <div>
-        <span class="link-title">GitHub (@djjrip)</span>
-        <span class="link-desc">Open-source systems, anti-cheat &amp; webhook tooling</span>
+        <span class="link-title">Verified Build Dossier (Async Evaluation)</span>
+        <span class="link-desc">Technical implementation proof, payment settlement background &amp; merged OSS contributions</span>
       </div>
       <span class="arrow">&rarr;</span>
     </a>
 
-    <div class="section-label">Live Streams &amp; Socials</div>
+    <div class="section-label">B. GG Loop &mdash; Gaming for Groceries</div>
+    <div class="info-box">
+      <strong>How it works:</strong> Recorded gaming participation &rarr; organizer results &rarr; evidence review &rarr; verified points &rarr; <strong>sponsor-funded</strong> rewards (rewards become redeemable only when sponsor funding is received).
+      <div class="pill-row">
+        <a class="tag" href="https://djjrip.github.io/gaming-for-groceries/venues.html">Gaming Venues &amp; Operators</a>
+        <a class="tag" href="https://djjrip.github.io/gaming-for-groceries/sponsor.html">Sponsors</a>
+        <a class="tag" href="https://djjrip.github.io/gaming-for-groceries/bracket.html">Tournament Organizers</a>
+        <a class="tag" href="https://djjrip.github.io/gaming-for-groceries/community.html">Gaming Communities</a>
+        <a class="tag" href="https://djjrip.github.io/gaming-for-groceries/eventkit.html">Distribution &amp; Pilot Kit</a>
+      </div>
+    </div>
+    <a class="link-btn" href="https://djjrip.github.io/gaming-for-groceries/">
+      <div>
+        <span class="link-title">Explore GG Loop Platform</span>
+        <span class="link-desc">Multi-venue engagement, anti-cheat verification &amp; sponsor-funded reward pools</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+
+    <div class="section-label">C. DJ JRIP &mdash; Live Audio &amp; Events</div>
+    <a class="link-btn" href="https://djjrip.github.io/booking.html">
+      <div>
+        <span class="link-title">Book DJ JRIP (DFW &amp; Travel)</span>
+        <span class="link-desc">Gaming events, arcades, corporate events, private parties, brand activations &amp; live audio production</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <a class="link-btn" href="https://djjrip.github.io/dj.html">
+      <div>
+        <span class="link-title">DJ JRIP Live Mixes, Setup &amp; Event Info</span>
+        <span class="link-desc">Audio capabilities, recorded sets &amp; venue entertainment overview</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+
+    <div class="section-label">D. Live Content &amp; Streams</div>
     <a class="link-btn" href="https://www.twitch.tv/kuyajrip">
       <div>
         <span class="link-title">Twitch (@kuyajrip)</span>
-        <span class="link-desc">Warframe (#TennoCreate), FPS &amp; live builds</span>
+        <span class="link-desc">Warframe (#TennoCreate), FPS &amp; live engineering/audio sessions</span>
       </div>
       <span class="arrow">&rarr;</span>
     </a>
     <a class="link-btn" href="https://kick.com/jaysonbq">
       <div>
         <span class="link-title">Kick (@jaysonbq)</span>
-        <span class="link-desc">Multistream &amp; live gaming sessions</span>
+        <span class="link-desc">Live gaming streams &amp; community sessions</span>
       </div>
       <span class="arrow">&rarr;</span>
     </a>
     <a class="link-btn" href="https://www.tiktok.com/@jaysonbq">
       <div>
         <span class="link-title">TikTok (@jaysonbq)</span>
-        <span class="link-desc">Clips, gaming &amp; live streams</span>
+        <span class="link-desc">Clips, gaming highlights &amp; live updates</span>
       </div>
       <span class="arrow">&rarr;</span>
     </a>
 
-    <div class="section-label">Contact</div>
+    <div class="section-label">E. Engineering Portfolio</div>
+    <a class="link-btn" href="https://github.com/djjrip/stripe-webhook-guard">
+      <div>
+        <span class="link-title">Payment Infrastructure &mdash; Stripe Webhook Guard</span>
+        <span class="link-desc">HMAC signature verification, replay protection &amp; idempotent ingestion</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <a class="link-btn" href="https://github.com/djjrip/anti-cheat-sdk">
+      <div>
+        <span class="link-title">Security &amp; Gaming Tech &mdash; Anti-Cheat Telemetry SDK</span>
+        <span class="link-desc">Rust HMAC-SHA256 canonical signing &amp; tamper-resistant audit logging</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <a class="link-btn" href="https://github.com/djjrip/argon-attestation">
+      <div>
+        <span class="link-title">Automation &amp; AI-Assisted Ops &mdash; Argon Attestation</span>
+        <span class="link-desc">Deterministic execution attestation, SHA-256 audit trails &amp; schema validation</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <a class="link-btn" href="https://github.com/djjrip">
+      <div>
+        <span class="link-title">Full GitHub Profile (@djjrip)</span>
+        <span class="link-desc">Financial ops, automation tooling &amp; merged PRs (libSQL #2309, Qdrant #11428)</span>
+      </div>
+      <span class="arrow">&rarr;</span>
+    </a>
+
+    <div class="section-label">F. Business Contact</div>
     <a class="link-btn" href="mailto:jaysonquindao1@gmail.com">
       <div>
-        <span class="link-title">Business &amp; Creator Inquiries</span>
-        <span class="link-desc">jaysonquindao1@gmail.com</span>
+        <span class="link-title">jaysonquindao1@gmail.com</span>
+        <span class="link-desc">Business, sponsorships, bookings &amp; engineering inquiries</span>
       </div>
       <span class="arrow">&rarr;</span>
     </a>
 
-    <div class="footer">GG Loop LLC &bull; Grand Prairie / DFW, TX</div>
-  </div>
+    <footer class="footer">GG Loop LLC &bull; Grand Prairie / DFW, TX</footer>
+  </main>
 </body>
 </html>
