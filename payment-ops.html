@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Operations &amp; Stripe Reconciliation Audit — GG Loop LLC</title>
+  <meta name="description" content="Fixed-scope 72-hour Stripe webhook, settlement reconciliation, and payment exception audit by Jayson Quindao / GG Loop LLC." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 18px 72px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 18px; font-weight: 800; color: #fff; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 16px; font-size: 13px; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--cyan); }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(16, 185, 129, 0.14); color: var(--accent); border: 1px solid rgba(16, 185, 129, 0.35); margin-bottom: 14px; }
+    h1 { font-size: 31px; line-height: 1.2; margin-bottom: 10px; color: #fff; }
+    .lead { font-size: 15.5px; color: var(--muted); max-width: 740px; margin-bottom: 26px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.featured { border-color: var(--accent); }
+    .tag { font-size: 11.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .price { font-size: 28px; font-weight: 800; color: #fff; margin: 6px 0 10px; }
+    .card ul { list-style: none; font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .card ul li { margin-bottom: 7px; }
+    .btn { display: inline-block; text-align: center; padding: 11px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #04130d; }
+    .btn-secondary { background: #1e293b; color: #fff; border: 1px solid var(--border); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+    .panel h2 { font-size: 17px; margin-bottom: 10px; color: #fff; }
+    .panel p, .panel li { font-size: 13.5px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: #cbd5e1; font-size: 11.5px; text-transform: uppercase; }
+    td { color: var(--muted); }
+    .ok { color: var(--accent); font-weight: 700; }
+    .warn { color: #f59e0b; font-weight: 700; }
+    footer { border-top: 1px solid var(--border); padding-top: 18px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">GG LOOP <span>PAYMENT OPS</span></a>
+      <nav>
+        <a href="links.html">Hub</a>
+        <a href="pilot.html">GG Loop Pilot</a>
+        <a href="audit.html">Live Webhook Inspector</a>
+      </nav>
+    </header>
+
+    <span class="badge">27 MONTHS NCR ATLEOS SETTLEMENT OPS &bull; ASYNC 72-HOUR DELIVERY &bull; ZERO PROD KEYS</span>
+    <h1>Payment Operations &amp; Stripe Reconciliation Audit</h1>
+    <p class="lead">Built for SaaS, fintech, and gaming-payment teams losing revenue or ops hours to webhook retry bugs, signature mismatches, and processor-to-bank cutoff variances. Delivered asynchronously by Jayson Quindao (GG Loop LLC, TX W-9 ready).</p>
+
+    <div class="grid-2">
+      <div class="card featured">
+        <div>
+          <div class="tag">Tier 1 &bull; Fixed-Scope Audit</div>
+          <h2>Webhook &amp; Settlement Audit</h2>
+          <div class="price">$499</div>
+          <ul>
+            <li>&bull; 72-hour async turnaround from sanitized exports/excerpts</li>
+            <li>&bull; Fail-closed HMAC-SHA256 &amp; 300s replay-window verification</li>
+            <li>&bull; Idempotency lock review (preventing stuck failed-retry states)</li>
+            <li>&bull; 5-category exception matrix + 1 isolated remediation patch</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="https://buy.stripe.com/dRmdRb1NiaYpeDh6h20Fi04" target="_blank" rel="noopener noreferrer">Book $499 Audit via Stripe &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag">Tier 2 &bull; Multi-Rail Diagnostic</div>
+          <h2>Payment Operations Diagnostic</h2>
+          <div class="price">$750 – $1,500</div>
+          <ul>
+            <li>&bull; End-to-end processor &rarr; ledger &rarr; bank cutoff mapping</li>
+            <li>&bull; Unsettled invoice, payout timing, &amp; chargeback exception SOP</li>
+            <li>&bull; Daily close &amp; variance escalation playbook for ops teams</li>
+            <li>&bull; Optional follow-on implementation at $115/hr (C2C/1099)</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="mailto:jaysonquindao1@gmail.com?subject=Request%20Payment%20Operations%20Diagnostic%20Scope%20(%24750-%241%2C500)">Request Diagnostic Scope</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Verified Background &amp; Open-Source Proof</h2>
+      <ul style="padding-left: 18px;">
+        <li><strong>NCR Atleos / Cardtronics (27 Months):</strong> High-volume ATM cash settlement operations, multi-party bank cutoff balancing, and exception resolution.</li>
+        <li><strong>Open-Source Systems Tooling:</strong> <a href="https://github.com/djjrip/stripe-webhook-guard" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">stripe-webhook-guard</a>, <a href="https://github.com/tursodatabase/libsql/pull/2309" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">Turso/libSQL PR #2309</a>, and <a href="https://github.com/qdrant/qdrant/pull/11428" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">Qdrant PR #11428</a>.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>Synthetic Stripe Reconciliation Audit Sample (Illustrative Only)</h2>
+      <p>Example excerpt showing how sanitized webhook + settlement CSVs are reconciled without live credentials:</p>
+      <table>
+        <thead>
+          <tr><th>Event / Batch ID</th><th>Failure Mode</th><th>Impact</th><th>Remediation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>evt_syn_01</code></td><td class="warn"><code>JSON.stringify(req.body)</code></td><td>HMAC signature fail (400)</td><td class="ok">Verify raw buffer bytes before JSON parse</td></tr>
+          <tr><td><code>evt_syn_02</code></td><td class="warn">Idempotency key locked on 500</td><td>Paid order stuck unfulfilled</td><td class="ok">Release lock on transient DB error</td></tr>
+          <tr><td><code>bat_syn_03</code></td><td class="warn">UTC vs. Bank Cutoff Skew</td><td>False daily variance alert</td><td class="ok">Normalize settlement window to bank TZ</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>Scope Exclusions &amp; Security Boundary</h2>
+      <p>All engagements operate strictly on <strong>sanitized exports, logs, and code excerpts</strong>—zero live API keys, zero production database credentials, and zero unvetted third-party repo execution. Deliverables are written-first and asynchronous.</p>
+    </div>
+
+    <footer>
+      <span>GG Loop LLC &bull; Texas W-9 / EIN Ready</span>
+      <span>Contact: <a href="mailto:jaysonquindao1@gmail.com">jaysonquindao1@gmail.com</a> &bull; <a href="https://github.com/djjrip" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </footer>
+  </div>
+</body>
+</html>

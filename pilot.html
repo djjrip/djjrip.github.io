@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GG Loop LLC — Venue &amp; Sponsor Pilot (Gaming for Groceries)</title>
+  <meta name="description" content="Turnkey 32-player community gaming nights with zero PC installs, organizer evidence verification, and sponsor-funded grocery rewards." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131824;
+      --border: #232b3e;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --green: #3fb950;
+      --blue: #58a6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 18px 72px; }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 18px; font-weight: 800; color: #fff; text-decoration: none; }
+    .brand span { color: var(--green); }
+    nav { display: flex; gap: 16px; font-size: 13px; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--blue); }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(63, 185, 80, 0.14); color: var(--green); border: 1px solid rgba(63, 185, 80, 0.35); margin-bottom: 14px; }
+    h1 { font-size: 32px; line-height: 1.2; margin-bottom: 10px; color: #fff; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 720px; margin-bottom: 28px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 32px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .step-num { font-size: 12px; font-weight: 800; color: var(--green); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .card h2 { font-size: 16px; margin-bottom: 6px; color: #fff; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .tier { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tier.featured { border-color: var(--green); }
+    .price { font-size: 28px; font-weight: 800; color: #fff; margin: 8px 0; }
+    .tier ul { list-style: none; margin: 12px 0 18px; font-size: 13.5px; color: var(--muted); }
+    .tier ul li { margin-bottom: 6px; }
+    .btn { display: inline-block; text-align: center; padding: 11px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none; }
+    .btn-primary { background: var(--green); color: #04130d; }
+    .btn-secondary { background: #1e293b; color: #fff; border: 1px solid var(--border); }
+    .note { background: #111622; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    footer { border-top: 1px solid var(--border); padding-top: 18px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">GG LOOP <span>LLC</span></a>
+      <nav>
+        <a href="links.html">Hub</a>
+        <a href="payment-ops.html">Payment Ops Audit</a>
+        <a href="mailto:jaysonquindao1@gmail.com?subject=GG%20Loop%20Pilot%20Inquiry">Email Founder</a>
+      </nav>
+    </header>
+
+    <span class="pill">GAMING FOR GROCERIES &bull; ZERO PC INSTALLS &bull; ZERO UNFUNDED REWARDS</span>
+    <h1>Turnkey 32-Player Venue &amp; Sponsor Pilot</h1>
+    <p class="lead">GG Loop LLC provides a browser-based tournament check-in, organizer result-verification, and sponsor-funded reward workflow for local LAN centers, arcades, and F&amp;B sponsors—without installing software on venue PCs or fronting prize money.</p>
+
+    <div class="steps">
+      <div class="card">
+        <div class="step-num">Step 1 &bull; Zero-Install Check-In</div>
+        <h2>Browser / QR Entry</h2>
+        <p>Up to 32 players check in once from their phone via an isolated venue workspace. Nothing is installed on venue PCs or consoles.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">Step 2 &bull; Local Bracket Play</div>
+        <h2>Standard Venue Rules</h2>
+        <p>Matches run on your existing stations and bracket format over a single 4-hour community evening.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">Step 3 &bull; Evidence Sign-Off</div>
+        <h2>Organizer Verification</h2>
+        <p>Venue staff attach a bracket link, replay, or photo to transition entries cleanly from <code>SUBMITTED</code> to <code>VERIFIED</code>.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">Step 4 &bull; Audit Trail</div>
+        <h2>Tamper-Evident Log</h2>
+        <p>Every check-in and state change is recorded in an HMAC-SHA256 audit log, producing a 24–48h post-event summary report.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">Step 5 &bull; Funded Unlock</div>
+        <h2>Sponsor-Backed Rewards</h2>
+        <p>Grocery or F&amp;B rewards unlock <strong>only</strong> when a sponsor funds the pool upfront—eliminating unfunded venue prize liability.</p>
+      </div>
+    </div>
+
+    <div class="pricing">
+      <div class="tier">
+        <div>
+          <div class="step-num">Option A</div>
+          <h2>$0 Workflow Demo</h2>
+          <div class="price">$0</div>
+          <ul>
+            <li>&bull; Up to 32 players, 4-hour single-evening test</li>
+            <li>&bull; Explicitly non-redeemable demo points</li>
+            <li>&bull; Zero software install &amp; zero prize liability</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="mailto:jaysonquindao1@gmail.com?subject=Request%20%240%20GG%20Loop%20Workflow%20Demo">Request $0 Demo Scope</a>
+      </div>
+
+      <div class="tier featured">
+        <div>
+          <div class="step-num">Option B</div>
+          <h2>Title Sponsor / Pilot</h2>
+          <div class="price">$500</div>
+          <ul>
+            <li>&bull; Turnkey 32-player sponsor-funded pilot night</li>
+            <li>&bull; Branded F&amp;B / grocery reward fulfillment</li>
+            <li>&bull; Post-event attendance &amp; redemption report</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="https://buy.stripe.com/dRm5kF77CfeFdzd0WI0Fi02" target="_blank" rel="noopener noreferrer">Lock $500 Pilot via Stripe &rarr;</a>
+      </div>
+
+      <div class="tier">
+        <div>
+          <div class="step-num">Option C</div>
+          <h2>Venue Pro Monthly</h2>
+          <div class="price">$149/mo</div>
+          <ul>
+            <li>&bull; Recurring venue workspace &amp; verification queue</li>
+            <li>&bull; Multi-event audit logs &amp; sponsor reporting</li>
+            <li>&bull; Cancel anytime; async written support</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="https://buy.stripe.com/28EdRbbnSd6xan18pa0Fi0h" target="_blank" rel="noopener noreferrer">Start Venue Pro via Stripe &rarr;</a>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Technical &amp; Commercial Boundary:</strong> GG Loop LLC does not install kernel anti-cheat on venue hardware, does not sell player PII, and never promises unfunded rewards. Early-stage pilot platform operated by Jayson Quindao (Grand Prairie, TX).
+    </div>
+
+    <footer>
+      <span>GG Loop LLC &bull; Texas For-Profit LLC</span>
+      <span>Async Inquiries: <a href="mailto:jaysonquindao1@gmail.com">jaysonquindao1@gmail.com</a> &bull; <a href="https://github.com/djjrip" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </footer>
+  </div>
+</body>
+</html>
