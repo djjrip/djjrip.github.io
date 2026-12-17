@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaming for Groceries — Interactive Playtime-to-Rewards Demo | GG Loop LLC</title>
+  <style>
+    :root { --bg:#0b0f17; --card:#121926; --text:#eef2f7; --muted:#9fb0c7; --accent:#10b981; --blue:#38bdf8; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,sans-serif; line-height:1.55; padding:24px; }
+    .wrap { max-width:980px; margin:0 auto; }
+    .nav { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:20px; font-size:13px; }
+    .nav a { color:var(--muted); text-decoration:none; }
+    .nav a:hover { color:var(--text); }
+    .badge { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(16,185,129,0.12); color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px; }
+    h1 { font-size:clamp(1.85rem,4vw,2.75rem); line-height:1.12; margin-bottom:12px; }
+    .sub { color:var(--muted); max-width:740px; margin-bottom:24px; }
+    .tabs { display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+    .tab-btn { padding:12px 18px; border-radius:10px; border:1px solid var(--border); background:#182235; color:var(--text); font-weight:700; cursor:pointer; font-size:14px; }
+    .tab-btn.active { background:var(--accent); color:#052e20; border-color:var(--accent); }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:22px; }
+    .hidden { display:none; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 18px; }
+    .chip { padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:#0d131f; color:var(--text); font-size:13px; font-weight:600; cursor:pointer; }
+    .chip.active { border-color:var(--accent); background:rgba(16,185,129,0.15); color:var(--accent); }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:16px; padding-top:16px; border-top:1px solid var(--border); }
+    .stat-k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    .stat-v { font-size:1.35rem; font-weight:800; margin-top:4px; }
+    .btn { display:inline-block; padding:12px 18px; border-radius:10px; font-weight:700; text-decoration:none; font-size:14px; }
+    .btn-primary { background:var(--accent); color:#052e20; }
+    .btn-secondary { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .notice { background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.28); border-radius:10px; padding:12px 14px; font-size:13px; color:#c8e6fb; margin-bottom:16px; }
+    footer { margin-top:24px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="links.html">&larr; All Links</a>
+      <a href="pilot.html">Beats &amp; Brackets Pilot</a>
+      <a href="https://github.com/djjrip/anti-cheat-sdk" target="_blank" rel="noopener noreferrer">anti-cheat-sdk (Rust)</a>
+    </nav>
+
+    <span class="badge">Concept Preview &bull; Funded by Sponsors &bull; Ring-3 Verified Playtime</span>
+    <h1>Gaming for Groceries: Turn Verified Everyday Playtime Into Real Essentials</h1>
+    <p class="sub">GG Loop pairs everyday games you already play with brand-sponsored reward pools—verified by our open-source Ring-3 Rust SDK (<code>djjrip/anti-cheat-sdk</code>, 15/15 tests) so bots never drain sponsor budgets.</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-view="player">Player View (Everyday Playtime)</button>
+      <button type="button" class="tab-btn" data-view="brand">Brand / CPG Sponsor View</button>
+    </div>
+
+    <!-- PLAYER VIEW -->
+    <section id="view-player" class="panel">
+      <div class="notice"><strong>CONCEPT PREVIEW — FUNDED BY SPONSORS:</strong> Numbers below are illustrative simulations only. Rewards unlock <em>only</em> after a sponsoring brand funds a live pool.</div>
+      <div style="font-size:13px;color:var(--muted);font-weight:600;">1. Pick Everyday Game Genres You Play</div>
+      <div class="chips" id="genre-chips">
+        <button type="button" class="chip active" data-genre="FPS">FPS (Valorant / CS2)</button>
+        <button type="button" class="chip" data-genre="MMO">MMO / RPG</button>
+        <button type="button" class="chip" data-genre="Sports">Sports / Fighting</button>
+        <button type="button" class="chip" data-genre="Coop">Co-op / Party</button>
+      </div>
+
+      <label for="p-hours" style="display:block;font-size:13px;color:var(--muted);font-weight:600;">
+        2. Weekly Verified Playtime: <strong id="p-hours-lbl" style="color:var(--accent);">10 hrs / week</strong>
+      </label>
+      <input id="p-hours" type="range" min="2" max="30" step="1" value="10" style="width:100%;margin-top:8px;accent-color:var(--accent);" />
+
+      <div class="grid-3">
+        <div><div class="stat-k">Selected Genres</div><div id="p-genres" class="stat-v">FPS</div></div>
+        <div><div class="stat-k">Verified Active Hours / Mo</div><div id="p-month-hrs" class="stat-v">40 hrs</div></div>
+        <div><div class="stat-k">Illustrative Sponsor Pool Share</div><div id="p-reward" class="stat-v" style="color:var(--accent);">$20 / mo Grocery Voucher</div></div>
+      </div>
+    </section>
+
+    <!-- BRAND / CPG SPONSOR VIEW -->
+    <section id="view-brand" class="panel hidden">
+      <div class="notice"><strong>ZERO-BOT VERIFICATION:</strong> Every hour is checked via Ring-3 foreground-focus telemetry (<code>anti-cheat-sdk</code>) rather than passive background timers or bot-prone display impressions.</div>
+      <label for="b-budget" style="display:block;font-size:13px;color:var(--muted);font-weight:600;">
+        Campaign Pool Budget: <strong id="b-budget-lbl" style="color:var(--accent);">$1,000</strong>
+      </label>
+      <input id="b-budget" type="range" min="500" max="5000" step="250" value="1000" style="width:100%;margin:8px 0 16px;accent-color:var(--accent);" />
+
+      <label for="b-hours" style="display:block;font-size:13px;color:var(--muted);font-weight:600;">
+        Target Verified Gameplay Hours: <strong id="b-hours-lbl" style="color:var(--blue);">2,000 hrs</strong>
+      </label>
+      <input id="b-hours" type="range" min="500" max="10000" step="250" value="2000" style="width:100%;margin-top:8px;accent-color:var(--blue);" />
+
+      <div class="grid-3">
+        <div><div class="stat-k">Cost Per Verified Human Hour</div><div id="b-cph" class="stat-v" style="color:var(--accent);">$0.50 / hr</div></div>
+        <div><div class="stat-k">Community Goodwill Output</div><div id="b-vouchers" class="stat-v">~40 Grocery Redemptions</div></div>
+        <div><div class="stat-k">Passive Display Ad Equivalent</div><div class="stat-v" style="color:var(--muted);">0 Verified Engagement</div></div>
+      </div>
+
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://buy.stripe.com/dRm5kF77CfeFdzd0WI0Fi02" target="_blank" rel="noopener noreferrer">Launch $500 Brand Quest Pilot &rarr;</a>
+        <a class="btn btn-secondary" href="pilot.html">Pair With Live Beats &amp; Brackets Night &rarr;</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>GG Loop LLC &bull; Open-Source Telemetry: <a href="https://github.com/djjrip/anti-cheat-sdk" target="_blank" rel="noopener noreferrer">djjrip/anti-cheat-sdk</a></span>
+      <span>Brand Inquiries: <a href="mailto:jaysonquindao1@gmail.com">jaysonquindao1@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll(".tab-btn");
+      var playerSec = document.getElementById("view-player");
+      var brandSec = document.getElementById("view-brand");
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          tabs.forEach(function (x) { x.classList.remove("active"); });
+          t.classList.add("active");
+          var isPlayer = t.getAttribute("data-view") === "player";
+          playerSec.classList.toggle("hidden", !isPlayer);
+          brandSec.classList.toggle("hidden", isPlayer);
+        });
+      });
+
+      var chips = document.querySelectorAll(".chip");
+      var pHours = document.getElementById("p-hours");
+      function renderPlayer() {
+        var selected = [];
+        chips.forEach(function (c) {
+          if (c.classList.contains("active")) selected.push(c.getAttribute("data-genre"));
+        });
+        if (!selected.length) selected.push("FPS");
+        var hrs = parseInt(pHours.value, 10) || 10;
+        var monthHrs = hrs * 4;
+        var estReward = Math.round(monthHrs * 0.5);
+        document.getElementById("p-hours-lbl").textContent = hrs + " hrs / week";
+        document.getElementById("p-genres").textContent = selected.join(", ");
+        document.getElementById("p-month-hrs").textContent = monthHrs + " hrs";
+        document.getElementById("p-reward").textContent = "$" + estReward + " / mo Grocery Voucher";
+      }
+      chips.forEach(function (c) {
+        c.addEventListener("click", function () {
+          c.classList.toggle("active");
+          renderPlayer();
+        });
+      });
+      pHours.addEventListener("input", renderPlayer);
+
+      var bBudget = document.getElementById("b-budget");
+      var bHours = document.getElementById("b-hours");
+      function renderBrand() {
+        var budget = parseInt(bBudget.value, 10) || 1000;
+        var hrs = parseInt(bHours.value, 10) || 2000;
+        var cph = (budget / hrs).toFixed(2);
+        var vouchers = Math.max(1, Math.floor((budget * 0.8) / 20));
+        document.getElementById("b-budget-lbl").textContent = "$" + budget.toLocaleString();
+        document.getElementById("b-hours-lbl").textContent = hrs.toLocaleString() + " hrs";
+        document.getElementById("b-cph").textContent = "$" + cph + " / hr";
+        document.getElementById("b-vouchers").textContent = "~" + vouchers + " Grocery Redemptions";
+      }
+      bBudget.addEventListener("input", renderBrand);
+      bHours.addEventListener("input", renderBrand);
+
+      renderPlayer();
+      renderBrand();
+    })();
+  </script>
+</body>
+</html>
