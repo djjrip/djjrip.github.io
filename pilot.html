@@ -89,6 +89,31 @@
       </div>
     </div>
 
+    <div class="card" style="margin-bottom:28px;border-color:rgba(16,185,129,0.35);">
+      <div class="step-num">Interactive ROI Simulator &bull; Zero Backend</div>
+      <h2 style="margin-bottom:10px;">Configure Your 32-Player Community Night</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:16px 0;">
+        <div>
+          <label style="display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px;">Player Cap</label>
+          <div style="display:flex;gap:8px;" id="sim-players">
+            <button type="button" class="btn btn-secondary sim-p" data-val="16" style="padding:8px 12px;">16 Players</button>
+            <button type="button" class="btn btn-primary sim-p" data-val="32" style="padding:8px 12px;">32 Players</button>
+            <button type="button" class="btn btn-secondary sim-p" data-val="64" style="padding:8px 12px;">64 Players</button>
+          </div>
+        </div>
+        <div>
+          <label for="sim-pool" style="display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px;">Sponsor Pool Budget: <strong id="sim-pool-lbl" style="color:var(--accent);">$500</strong></label>
+          <input id="sim-pool" type="range" min="250" max="1500" step="50" value="500" style="width:100%;accent-color:var(--accent);" />
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px;padding-top:14px;border-top:1px solid var(--border);">
+        <div><div style="font-size:.75rem;color:var(--muted);">VERIFIED FOOT TRAFFIC</div><div id="out-traffic" style="font-size:1.15rem;font-weight:800;">32 Check-Ins (0 Installs)</div></div>
+        <div><div style="font-size:.75rem;color:var(--muted);">GROCERY REWARD POOL</div><div id="out-rewards" style="font-size:1.15rem;font-weight:800;color:var(--accent);">$250 Funded Rewards</div></div>
+        <div><div style="font-size:.75rem;color:var(--muted);">GG LOOP OPS FEE</div><div id="out-fee" style="font-size:1.15rem;font-weight:800;">$250 Single Event</div></div>
+        <div><div style="font-size:.75rem;color:var(--muted);">AVG REWARD / PLAYER</div><div id="out-per" style="font-size:1.15rem;font-weight:800;">$7.81 / Player</div></div>
+      </div>
+    </div>
+
     <div class="pricing">
       <div class="tier">
         <div>
@@ -142,5 +167,34 @@
       <span>Async Inquiries: <a href="mailto:jaysonquindao1@gmail.com">jaysonquindao1@gmail.com</a> &bull; <a href="https://github.com/djjrip" target="_blank" rel="noopener noreferrer">GitHub</a></span>
     </footer>
   </div>
+  <script>
+    (function(){
+      var players = 32;
+      var poolEl = document.getElementById('sim-pool');
+      var btns = document.querySelectorAll('.sim-p');
+      function render(){
+        var total = parseInt(poolEl.value, 10) || 500;
+        var opsFee = 250;
+        var rewards = Math.max(0, total - opsFee);
+        var perPlayer = (rewards / players).toFixed(2);
+        document.getElementById('sim-pool-lbl').textContent = '$' + total.toLocaleString();
+        document.getElementById('out-traffic').textContent = players + ' Check-Ins (0 Installs)';
+        document.getElementById('out-rewards').textContent = '$' + rewards.toLocaleString() + ' Funded Rewards';
+        document.getElementById('out-fee').textContent = '$' + opsFee + ' Single Event ($149/mo Pro)';
+        document.getElementById('out-per').textContent = '$' + perPlayer + ' / Player';
+      }
+      btns.forEach(function(b){
+        b.addEventListener('click', function(){
+          players = parseInt(b.getAttribute('data-val'), 10);
+          btns.forEach(function(x){
+            x.className = (x === b) ? 'btn btn-primary sim-p' : 'btn btn-secondary sim-p';
+          });
+          render();
+        });
+      });
+      poolEl.addEventListener('input', render);
+      render();
+    })();
+  </script>
 </body>
 </html>
