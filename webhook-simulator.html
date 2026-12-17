@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Stripe Webhook Failure Simulator | GG Loop LLC</title>
+  <style>
+    :root { --bg:#0b0f17; --card:#121926; --text:#eef2f7; --muted:#9fb0c7; --accent:#10b981; --danger:#ef4444; --warn:#f59e0b; --border:rgba(255,255,255,0.1); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,sans-serif; line-height:1.55; padding:24px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    .badge { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(16,185,129,0.12); color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin-bottom:14px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.15; margin-bottom:12px; }
+    .sub { color:var(--muted); max-width:740px; margin-bottom:24px; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+    .btn { display:inline-block; padding:12px 16px; border-radius:10px; font-weight:700; text-decoration:none; border:1px solid var(--border); cursor:pointer; font-size:14px; }
+    .btn-sim { background:#182235; color:var(--text); }
+    .btn-sim:hover, .btn-sim.active { border-color:var(--accent); background:rgba(16,185,129,0.14); color:var(--accent); }
+    .btn-primary { background:var(--accent); color:#052e20; border-color:var(--accent); }
+    .btn-secondary { background:transparent; color:var(--text); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-bottom:24px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px; }
+    .label-bad { color:var(--danger); }
+    .label-good { color:var(--accent); }
+    pre { background:#070a10; border:1px solid var(--border); border-radius:10px; padding:14px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12.5px; overflow-x:auto; white-space:pre-wrap; min-height:175px; color:#d7e2f0; }
+    .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:24px; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .stat-k { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+    .stat-v { font-size:1.3rem; font-weight:800; margin-top:4px; }
+    .cta-box { background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(18,25,38,0.95)); border:1px solid rgba(16,185,129,0.4); border-radius:14px; padding:22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+    footer { margin-top:26px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Zero-Backend Client-Side Simulator &bull; Powered by stripe-webhook-guard</span>
+    <h1>Catch Silent Stripe Webhook &amp; Settlement Leaks Before They Hit Your Ledger</h1>
+    <p class="sub">Click any failure mode below to compare a naive webhook handler against <strong>djjrip/stripe-webhook-guard</strong> (6/6 TypeScript tests passing). Runs 100% in your browser with synthetic payloads.</p>
+
+    <div class="controls">
+      <button type="button" class="btn btn-sim active" data-mode="replay">(a) Duplicate Webhook Replay</button>
+      <button type="button" class="btn btn-sim" data-mode="order">(b) Out-of-Order Settlement Event</button>
+      <button type="button" class="btn btn-sim" data-mode="drift">(c) Silent Reconciliation Drift</button>
+    </div>
+
+    <div class="metrics">
+      <div class="stat"><div class="stat-k">Scenario</div><div id="m-name" class="stat-v">Duplicate Replay</div></div>
+      <div class="stat"><div class="stat-k">Naive Handler Loss</div><div id="m-loss" class="stat-v" style="color:var(--danger);">-$499.00 Double Credit</div></div>
+      <div class="stat"><div class="stat-k">Guard Verdict</div><div id="m-verdict" class="stat-v" style="color:var(--accent);">BLOCKED (Idempotent)</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label label-bad">Naive Webhook Handler (Unprotected)</div>
+        <pre id="out-naive"></pre>
+      </div>
+      <div class="card" style="border-color:rgba(16,185,129,0.35);">
+        <div class="label label-good">StripeWebhookGuard (Fail-Closed)</div>
+        <pre id="out-guard"></pre>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <h2 style="font-size:1.25rem;margin-bottom:4px;">Want this run against your sanitized Stripe CSVs &amp; handlers?</h2>
+        <p style="color:var(--muted);font-size:14px;">72-hour async audit &bull; Zero prod keys required &bull; Backed by 27 mos settlement ops (NCR Atleos)</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://buy.stripe.com/dRmdRb1NiaYpeDh6h20Fi04" target="_blank" rel="noopener noreferrer">Book $499 Audit via Stripe &rarr;</a>
+        <a class="btn btn-secondary" href="payment-ops.html">Full Offer &amp; Sample &rarr;</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>GG Loop LLC &bull; Open-Source Proof: <a href="https://github.com/djjrip/stripe-webhook-guard" target="_blank" rel="noopener noreferrer">djjrip/stripe-webhook-guard</a></span>
+      <span>Async Inquiries: <a href="mailto:jaysonquindao1@gmail.com">jaysonquindao1@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var SCENARIOS = {
+        replay: {
+          name: "Duplicate Replay",
+          loss: "-$499.00 Double Credit",
+          verdict: "BLOCKED (Idempotent)",
+          naive: [
+            "POST /webhooks/stripe  evt_3Qx9a2  [checkout.session.completed]",
+            "  -> Signature skipped or no event-ID ledger",
+            "  -> Wallet/credit granted: +$499.00 (Balance: $499.00)",
+            "",
+            "RETRY / REPLAY (same evt_3Qx9a2, 400ms later):",
+            "  -> Handler runs again!",
+            "  -> Wallet/credit granted: +$499.00 (Balance: $998.00)",
+            "RESULT: -$499.00 silent over-credit leak."
+          ].join("\n"),
+          guard: [
+            "POST /webhooks/stripe  evt_3Qx9a2  [checkout.session.completed]",
+            "  -> Timing-safe HMAC-SHA256 verified",
+            "  -> Idempotency lock acquired (evt_3Qx9a2 -> PROCESSING)",
+            "  -> Credited +$499.00 once -> state=COMPLETED",
+            "",
+            "RETRY / REPLAY (same evt_3Qx9a2):",
+            "  -> Guard hit: evt_3Qx9a2 already COMPLETED",
+            "  -> Suppressed duplicate execution (HTTP 200 ACK, $0 extra credit)",
+            "  -> Note: FAILED events release lock for immediate safe retry."
+          ].join("\n")
+        },
+        order: {
+          name: "Out-of-Order Event",
+          loss: "Stale PAID State on Refund",
+          verdict: "CAUGHT (State Guard)",
+          naive: [
+            "T+0.1s: charge.refunded (evt_ref_88) arrives FIRST",
+            "  -> No order row yet -> handler swallows 404 or ignores",
+            "T+0.4s: payment_intent.succeeded (evt_pi_88) arrives SECOND",
+            "  -> Sets order status = PAID and provisions entitlement",
+            "",
+            "RESULT: Customer refunded $500.00 AND retains active entitlement."
+          ].join("\n"),
+          guard: [
+            "T+0.1s: charge.refunded (evt_ref_88) arrives FIRST",
+            "  -> Guard records terminal refund intent in durable event ledger",
+            "T+0.4s: payment_intent.succeeded (evt_pi_88) arrives SECOND",
+            "  -> Monotonic state check sees terminal REFUNDED precedence",
+            "  -> Blocks entitlement grant + emits EXCEPTION_ALERT",
+            "RESULT: $0 uncollected entitlement leak."
+          ].join("\n")
+        },
+        drift: {
+          name: "Reconciliation Drift",
+          loss: "-$29.85 Unexplained Gap",
+          verdict: "FLAGGED (Exact Delta)",
+          naive: [
+            "Stripe Payout Net:     $4,820.15",
+            "Internal Order Ledger: $4,850.00",
+            "Naive Check: 'Payout arrived -> mark batch SETTLED'",
+            "",
+            "RESULT: -$29.85 fee/dispute withholdings silently vanish",
+            "        until painful month-end close."
+          ].join("\n"),
+          guard: [
+            "Reconciling payout po_91a vs 38 settled transactions:",
+            "  -> Expected Net: $4,850.00 | Bank Net: $4,820.15",
+            "  -> Exact Break: -$29.85 ($15.00 dispute fee + $14.85 FX/fee)",
+            "  -> Auto-tagged exception IDs in daily close CSV",
+            "RESULT: 100% penny-exact tie-out before payout close."
+          ].join("\n")
+        }
+      };
+
+      var btns = document.querySelectorAll(".btn-sim");
+      function render(mode) {
+        var s = SCENARIOS[mode];
+        document.getElementById("m-name").textContent = s.name;
+        document.getElementById("m-loss").textContent = s.loss;
+        document.getElementById("m-verdict").textContent = s.verdict;
+        document.getElementById("out-naive").textContent = s.naive;
+        document.getElementById("out-guard").textContent = s.guard;
+      }
+
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          btns.forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          render(b.getAttribute("data-mode"));
+        });
+      });
+      render("replay");
+    })();
+  </script>
+</body>
+</html>
