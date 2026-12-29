@@ -31,3 +31,6 @@ jobs:
 
       - name: Scan every tracked public file
         run: python scripts/check_public_privacy.py
+
+      - name: Verify site links, manifests, media, and DJ privacy
+        run: python test_website_links.py

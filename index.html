@@ -334,6 +334,88 @@
       accent-color: var(--accent);
     }
 
+    /* Top-Level Conversion CTA Strip */
+    .cta-strip {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(3, 7, 18, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 0 0 2.5rem;
+    }
+    .cta-strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cta-strip-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .cta-strip-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .cta-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .cta-offer {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .cta-offer:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.045);
+    }
+    .cta-offer.offer-cyan:hover { border-color: rgba(56, 189, 248, 0.65); }
+    .cta-offer.offer-amber:hover { border-color: rgba(245, 158, 11, 0.65); }
+    .cta-offer.offer-green:hover { border-color: rgba(16, 185, 129, 0.65); }
+    .cta-offer-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .offer-cyan .cta-offer-tag { color: var(--accent); }
+    .offer-amber .cta-offer-tag { color: #fbbf24; }
+    .offer-green .cta-offer-tag { color: var(--green); }
+    .cta-offer-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .cta-offer-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .cta-offer-action {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .offer-cyan .cta-offer-action { color: var(--accent); }
+    .offer-amber .cta-offer-action { color: #fbbf24; }
+    .offer-green .cta-offer-action { color: var(--green); }
+
   </style>
 </head>
 <body>
@@ -369,6 +451,41 @@
         <a href="gaming-for-groceries/index.html" class="btn btn-outline" style="border-color: rgba(16, 185, 129, 0.45); color: var(--green);">Gaming for Groceries &rarr;</a>
         <a href="audit.html" class="btn btn-outline">Launch HMAC Auditor</a>
         <a href="resume.html" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+      </div>
+    </div>
+
+    <div class="cta-strip" aria-label="Work With Me and Book Now">
+      <div class="cta-strip-header">
+        <span class="cta-strip-eyebrow">// Work With Me &amp; Book Now</span>
+        <span class="cta-strip-note">Direct Stripe checkout &bull; Async written delivery &bull; Dallas&ndash;Fort Worth &amp; Remote US</span>
+      </div>
+      <div class="cta-strip-grid">
+        <a class="cta-offer offer-cyan" href="payment-ops.html">
+          <div>
+            <div class="cta-offer-tag">Payment Ops &amp; Reconciliation</div>
+            <div class="cta-offer-title">$150 Reconciliation Trial / $499 Audit</div>
+            <div class="cta-offer-desc">72-hour async Stripe webhook, replay-window &amp; settlement exception review. Zero prod keys required.</div>
+          </div>
+          <div class="cta-offer-action">View Payment Ops &rarr;</div>
+        </a>
+
+        <a class="cta-offer offer-amber" href="dj.html">
+          <div>
+            <div class="cta-offer-tag">Live Audio &amp; Events</div>
+            <div class="cta-offer-title">DJ JRIP DFW Bookings</div>
+            <div class="cta-offer-desc">Coffee shop pop-ups, lounges, private VIPs &amp; weddings from $150 ($50 Stripe deposit locks your date).</div>
+          </div>
+          <div class="cta-offer-action">Book DJ JRIP &rarr;</div>
+        </a>
+
+        <a class="cta-offer offer-green" href="gaming-for-groceries/eventkit.html">
+          <div>
+            <div class="cta-offer-tag">Gaming for Groceries</div>
+            <div class="cta-offer-title">$49 Digital Organizer Kit</div>
+            <div class="cta-offer-desc">Live bracket engine, player registration portal, promo copy &amp; prize pool tracker delivered in 24h.</div>
+          </div>
+          <div class="cta-offer-action">Get Organizer Kit &rarr;</div>
+        </a>
       </div>
     </div>
 

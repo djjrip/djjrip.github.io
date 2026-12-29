@@ -52,7 +52,7 @@ Let's talk: jquindao1@icloud.com
 
 ### FEATURED SECTION — Add these links:
 1. Portfolio: https://djjrip.github.io (or jaysonquindao.github.io)
-2. GG Loop: https://ggloop.io
+2. GG Loop: https://djjrip.github.io/
 3. GitHub: https://github.com/djjrip
 
 ## STEP 4 — Indeed Profile Update
@@ -73,7 +73,7 @@ Let's talk: jquindao1@icloud.com
 # ✅ https://djjrip.github.io — Portfolio
 # ✅ https://github.com/djjrip — GitHub profile with README
 # ✅ https://linkedin.com/in/jaysonquindao — Updated headline + about
-# ✅ https://ggloop.io — Your company
+# ✅ https://djjrip.github.io/ — Your company
 # ✅ Indeed profile — New resume uploaded
 
 ## WHAT THIS DOES FOR YOU
