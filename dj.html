@@ -3636,7 +3636,7 @@
         <div class="sec-head" style="margin-bottom:14px;">
           <div>
             <div class="sec-title">3. Review Deposit, Payment &amp; Lock Date</div>
-            <div class="sec-sub">Submitting sends your brief straight to Jayson&rsquo;s phone alarm &amp; console (<code>jquindao1@icloud.com</code>) &amp; unlocks his direct line</div>
+            <div class="sec-sub">Submitting sends your brief straight to Jayson&rsquo;s phone alarm &amp; console (<code>jaysonquindao1@gmail.com</code>) &amp; unlocks his direct line</div>
           </div>
         </div>
 
@@ -3674,7 +3674,7 @@
           <button type="button" class="btn-primary" id="submitMasterBtn">Send Details &amp; Pay $150 Deposit &rarr;</button>
           <div class="cta-utility-links">
             <button type="button" class="link-util" id="copyBtn">Copy Event Brief</button>
-            <a class="link-util" id="emailInquiryLink" href="mailto:jquindao1@icloud.com?subject=DJ%20JRIP%20Booking%20Inquiry">Open in Mail App</a>
+            <a class="link-util" id="emailInquiryLink" href="mailto:jaysonquindao1@gmail.com?subject=DJ%20JRIP%20Booking%20Inquiry">Open in Mail App</a>
             <a class="quick-direct-link" id="quickStripeDirectLink" href="https://buy.stripe.com/9B6fZjgIcc2t1QvcFq0Fi0d" target="_blank" rel="noopener noreferrer">Skip to Stripe ($150) &rarr;</a>
           </div>
         </div>
@@ -5088,7 +5088,7 @@
         : `DJ JRIP Booking Inquiry - ${selectedPackage.label}`;
       const emailLink = document.getElementById('emailInquiryLink');
       if (emailLink) {
-        emailLink.href = `mailto:jquindao1@icloud.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(p.text)}`;
+        emailLink.href = `mailto:jaysonquindao1@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(p.text)}`;
       }
       if (hasSubmittedBooking) {
         const smsEl = document.getElementById('textReceiptBtn');
@@ -5448,7 +5448,7 @@
       const bodyObj = {
         _subject: `[DJ JRIP BOOKING] ${payload.name} (${payload.date}) \u2014 ${payload.depStr} via ${selectedPaymentMethod.toUpperCase()}`,
         _template: 'box',
-        _autoresponse: `DJ JRIP / GG Loop LLC received your booking inquiry for ${payload.date} (${selectedPackage.label}, Deposit: ${payload.depStr}). Terms: https://djjrip.github.io/dj-terms.html | Need to reschedule or cancel anytime? Visit https://djjrip.github.io/dj-cancel.html (1 free reschedule with 14+ days notice). Expect follow-up from jquindao1@icloud.com within 24 hours.`,
+        _autoresponse: `DJ JRIP / GG Loop LLC received your booking inquiry for ${payload.date} (${selectedPackage.label}, Deposit: ${payload.depStr}). Terms: https://djjrip.github.io/dj-terms.html | Need to reschedule or cancel anytime? Visit https://djjrip.github.io/dj-cancel.html (1 free reschedule with 14+ days notice). Expect follow-up from jaysonquindao1@gmail.com within 24 hours.`,
         Client_Name: payload.name,
         Client_Phone: payload.phone,
         Client_Email: payload.email,
@@ -5467,7 +5467,7 @@
       if (isValidEmailFormat(payload.email)) bodyObj.email = payload.email;
 
       let sentOk = false;
-      const formPromise = fetch('https://formsubmit.co/ajax/jquindao1@icloud.com', {
+      const formPromise = fetch('https://formsubmit.co/ajax/jaysonquindao1@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(bodyObj)

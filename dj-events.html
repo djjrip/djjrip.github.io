@@ -556,7 +556,7 @@
     </div>
     <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
       <button type="button" class="btn btn-amber" id="evSubmitBtn">Send Pop-Up Request &rarr;</button>
-      <a class="btn btn-ghost" href="mailto:jquindao1@icloud.com?subject=DFW%20Coffee%20Shop%20Pop-Up%20Inquiry">Email jquindao1@icloud.com</a>
+      <a class="btn btn-ghost" href="mailto:jaysonquindao1@gmail.com?subject=DFW%20Coffee%20Shop%20Pop-Up%20Inquiry">Email jaysonquindao1@gmail.com</a>
     </div>
     <div class="status-msg" id="evStatusBox"></div>
   </section>
@@ -582,9 +582,9 @@
         btn.disabled = true;
         btn.textContent = 'Sending...';
 
-        const autoReply = `Thanks ${name}! Jayson Quindao (DJ JRIP / GG Loop LLC) received your ${role} inquiry (${area}). Expect a personal note from jquindao1@icloud.com within 24 hours. Preview Lounge Sax & house sets anytime at https://djjrip.github.io/dj.html?track=4`;
+        const autoReply = `Thanks ${name}! Jayson Quindao (DJ JRIP / GG Loop LLC) received your ${role} inquiry (${area}). Expect a personal note from jaysonquindao1@gmail.com within 24 hours. Preview Lounge Sax & house sets anytime at https://djjrip.github.io/dj.html?track=4`;
 
-        const formPromise = fetch('https://formsubmit.co/ajax/jquindao1@icloud.com', {
+        const formPromise = fetch('https://formsubmit.co/ajax/jaysonquindao1@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
@@ -605,7 +605,7 @@
           body: JSON.stringify({
             topic: 'djjrip-ops-4a65fac665ec',
             title: `DJ JRIP POP-UP LEAD: ${role}`,
-            message: `Area: ${area} | Check jquindao1@icloud.com`,
+            message: `Area: ${area} | Check jaysonquindao1@gmail.com`,
             priority: 5,
             tags: ['coffee', 'musical_note']
           })
@@ -617,7 +617,7 @@
         box.className = 'status-msg ok';
         box.textContent = ok
           ? `Sent! Confirmation emailed to ${email} and Jayson's phone alarm notified. Want to lock a date immediately? Tap Book Pop-Up ($50 deposit) above.`
-          : `Jayson's phone alert fired! You can also email jquindao1@icloud.com directly for priority scheduling.`;
+          : `Jayson's phone alert fired! You can also email jaysonquindao1@gmail.com directly for priority scheduling.`;
         btn.disabled = false;
         btn.textContent = 'Request Logged \u2713';
       });

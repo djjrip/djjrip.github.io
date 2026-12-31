@@ -253,7 +253,7 @@
   <span class="mono">GG Loop LLC // Self-Service Client Request Portal</span>
   <h1>Reschedule or <em>Cancel Booking</em></h1>
   <p class="sub">
-    Plans changed? Submit a timestamped reschedule or cancellation notice here. Your request emails <strong>jquindao1@icloud.com</strong>, fires an instant priority alert to Jayson, and emails you an automatic written confirmation receipt.
+    Plans changed? Submit a timestamped reschedule or cancellation notice here. Your request emails <strong>jaysonquindao1@gmail.com</strong>, fires an instant priority alert to Jayson, and emails you an automatic written confirmation receipt.
   </p>
 
   <div class="card" id="requestFormCard">
@@ -315,7 +315,7 @@
 
     <div class="btn-row">
       <button type="button" class="btn btn-amber" id="submitCancelBtn">Submit Reschedule Request &rarr;</button>
-      <a class="btn btn-ghost" id="mailtoFallbackBtn" href="mailto:jquindao1@icloud.com?subject=DJ%20JRIP%20Booking%20Change%20Request">Open in Email App</a>
+      <a class="btn btn-ghost" id="mailtoFallbackBtn" href="mailto:jaysonquindao1@gmail.com?subject=DJ%20JRIP%20Booking%20Change%20Request">Open in Email App</a>
     </div>
   </div>
 
@@ -327,7 +327,7 @@
     <div class="btn-row no-print">
       <button type="button" class="btn btn-ghost" id="printTicketBtn">Save / Print Receipt (PDF)</button>
       <a class="btn btn-ghost" href="dj.html">Return to Artist Showcase</a>
-      <a class="btn btn-ghost" id="ticketSmsLink" href="mailto:jquindao1@icloud.com">Email Follow-Up</a>
+      <a class="btn btn-ghost" id="ticketSmsLink" href="mailto:jaysonquindao1@gmail.com">Email Follow-Up</a>
     </div>
   </div>
 
@@ -437,7 +437,7 @@
         const origDate = document.getElementById('reqOrigDate').value || 'TBD';
         const subj = `[DJ JRIP ${actionMode === 'cancel' ? 'CANCEL' : 'RESCHEDULE'}] ${name} (${origDate})`;
         const body = buildSummary().text;
-        document.getElementById('mailtoFallbackBtn').href = `mailto:jquindao1@icloud.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+        document.getElementById('mailtoFallbackBtn').href = `mailto:jaysonquindao1@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
       }
 
       function prefillFromContext() {
@@ -513,7 +513,7 @@
           `Original Event Date: ${data.origDate}${actionMode === 'reschedule' ? ` | Requested New Date: ${data.newDate}` : ''}`,
           `Notice Window: ${data.pol.summary}.`,
           `Next step: Jayson will confirm calendar release/transfer or process any eligible Stripe refund back to your card within 3-5 business days (https://djjrip.github.io/dj-terms.html).`,
-          `Need anything else? Reply directly to jquindao1@icloud.com with Ticket ${data.ticketId}.`
+          `Need anything else? Reply directly to jaysonquindao1@gmail.com with Ticket ${data.ticketId}.`
         ].join(' ');
 
         const formBody = {
@@ -545,7 +545,7 @@
           })
         }).catch(() => {});
 
-        const formPromise = fetch('https://formsubmit.co/ajax/jquindao1@icloud.com', {
+        const formPromise = fetch('https://formsubmit.co/ajax/jaysonquindao1@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(formBody)
@@ -577,7 +577,7 @@
           ? `Request Logged (${data.ticketId})`
           : `Phone Alert Fired (${data.ticketId})`;
         document.getElementById('ticketSubNote').textContent = formOk
-          ? `Confirmation emailed to ${data.email} and logged with GG Loop LLC. Expect follow-up from jquindao1@icloud.com within 24 hours.`
+          ? `Confirmation emailed to ${data.email} and logged with GG Loop LLC. Expect follow-up from jaysonquindao1@gmail.com within 24 hours.`
           : `Jayson's phone alarm received your request immediately. You can also click Open in Email App or Save/Print Receipt for your records.`;
 
         const smsDigits = atob('NDY5MzcxODU1Ng==');
